@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albert Einstein — Interactive Life & Legacy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            amberCustom: '#d97706',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-stone-950/90 backdrop-blur-md border-b border-stone-800 text-stone-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="font-serif text-xl font-bold tracking-tight flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-amber-600 flex items-center justify-center text-white text-sm">
+          <i class="fa-solid fa-atom"></i>
+        </span>
+        <span>Albert Einstein</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-300">
+        <a href="#biography" class="hover:text-amber-500 transition">Biography</a>
+        <a href="#discoveries" class="hover:text-amber-500 transition">1905 Papers</a>
+        <a href="#calculator" class="hover:text-amber-500 transition">E=mc² Lab</a>
+        <a href="#timeline" class="hover:text-amber-500 transition">Timeline</a>
+        <a href="#quiz" class="px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-500 text-white transition">Take Quiz</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-stone-300 hover:bg-stone-800 transition">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-stone-900 border-t border-stone-800 px-4 py-3 space-y-2 text-sm">
+      <a href="#biography" class="block py-2 px-3 rounded-lg hover:bg-stone-800 mobile-link">Biography</a>
+      <a href="#discoveries" class="block py-2 px-3 rounded-lg hover:bg-stone-800 mobile-link">1905 Papers</a>
+      <a href="#calculator" class="block py-2 px-3 rounded-lg hover:bg-stone-800 mobile-link">E=mc² Lab</a>
+      <a href="#timeline" class="block py-2 px-3 rounded-lg hover:bg-stone-800 mobile-link">Timeline</a>
+      <a href="#quiz" class="block py-2 px-3 rounded-lg bg-amber-600 text-white text-center font-medium mobile-link">Take Quiz</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-stone-950 text-stone-100 py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-widest">
+          <i class="fa-solid fa-sparkles"></i>
+          Theoretical Physicist • 1879–1955
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight text-stone-50">
+          Albert <span class="text-amber-500">Einstein</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-stone-300 max-w-xl leading-relaxed">
+          Redefining space, time, gravity, and modern physics. Explore the life, groundbreaking theories, and lasting legacy of the 20th century's most influential scientist.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#discoveries" class="px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold shadow-lg shadow-amber-900/30 transition flex items-center gap-2">
+            Explore Discoveries <i class="fa-solid fa-arrow-down text-sm"></i>
+          </a>
+          <a href="#calculator" class="px-6 py-3.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 font-semibold border border-stone-700 transition flex items-center gap-2">
+            Try E=mc² Lab <i class="fa-solid fa-flask text-amber-400"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-stone-800 bg-stone-900 aspect-[4/5] max-w-sm mx-auto">
+          <img
+            src="https://artesta.co.uk/cdn/shop/files/027536_cap_f786c19e3b07.jpg?v=1792511227&width=1200"
+            onerror="this.src='https://placehold.co/600x750/1c1917/d97706?text=Albert+Einstein'"
+            alt="Classic black and white portrait of Albert Einstein"
+            class="w-full h-full object-cover object-top"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent p-5">
+            <p class="font-serif italic text-stone-200 text-sm">“Imagination is more important than knowledge.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Biography / Early Life Section -->
+  <section id="biography" class="py-16 md:py-24 px-4 sm:px-6 bg-stone-50">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-white">
+        <img
+          src="https://images.unsplash.com/photo-1516503424803-708327384b90?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+          onerror="this.src='https://placehold.co/800x600/f5f5f4/78716c?text=Compass+Curiosity'"
+          alt="Antique brass pocket compass"
+          class="w-full h-72 sm:h-96 object-cover"
+        />
+      </div>
+
+      <div class="space-y-6">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Early Life & Curiosity</h2>
+        <p class="text-stone-600 leading-relaxed text-base sm:text-lg">
+          Born in Ulm, Germany in 1879, Albert Einstein showed an extraordinary curiosity about the invisible forces of nature from a very young age.
+        </p>
+
+        <ul class="space-y-4">
+          <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200 shadow-sm">
+            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-compass text-lg"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-stone-900">The Compass at Age 5</h3>
+              <p class="text-sm text-stone-600">Watching a compass needle always point north sparked his lifelong fascination with physics.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200 shadow-sm">
+            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-stone-900">Zurich Polytechnic</h3>
+              <p class="text-sm text-stone-600">He graduated from the Swiss Federal Polytechnic in Zurich in 1900 and later worked at the Patent Office in Bern.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-stone-200 shadow-sm">
+            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-music text-lg"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-stone-900">Love for Music</h3>
+              <p class="text-sm text-stone-600">Einstein was an accomplished violinist who said music helped him think through complex physics problems.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1905 Miracle Year Cards -->
+  <section id="discoveries" class="py-16 md:py-24 px-4 sm:px-6 bg-stone-100 border-y border-stone-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-amber-700 font-bold text-sm uppercase tracking-widest">Annus Mirabilis</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">The Miracle Year (1905)</h2>
+        <p class="text-stone-600">While working full-time as a patent clerk, Einstein published four groundbreaking papers that changed physics forever.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-200">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Photoelectric Effect</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Light travels in tiny energy packets called photons. This won him the 1921 Nobel Prize in Physics.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-200">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-atom"></i>
+          </div>
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Brownian Motion</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Provided the first mathematical proof that atoms and molecules truly exist and move randomly.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-200">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Special Relativity</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Showed that time and space are not absolute—time actually slows down as you approach light speed.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-200">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="font-bold text-lg text-stone-900 mb-2">Mass-Energy (E=mc²)</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Revealed that even a tiny amount of mass contains an enormous amount of stored energy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive E=mc² Calculator -->
+  <section id="calculator" class="py-16 md:py-24 px-4 sm:px-6 bg-stone-950 text-stone-100">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10 space-y-3">
+        <span class="text-amber-500 font-bold text-sm uppercase tracking-widest">Interactive Lab</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold">E = mc² Energy Calculator</h2>
+        <p class="text-stone-400">Enter any mass in kilograms to see how much energy it contains if completely converted into energy.</p>
+      </div>
+
+      <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <label for="mass-input" class="block text-sm font-medium text-stone-300">Mass (in kilograms, kg)</label>
+            <input
+              id="mass-input"
+              type="number"
+              min="0"
+              step="0.1"
+              value="1"
+              class="w-full px-4 py-3.5 rounded-xl bg-stone-950 border border-stone-700 text-white text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-mass="0.001" class="preset-btn px-3 py-1.5 text-xs rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 transition">1 gram (Paperclip)</button>
+              <button type="button" data-mass="1" class="preset-btn px-3 py-1.5 text-xs rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 transition">1 kg (Water bottle)</button>
+              <button type="button" data-mass="70" class="preset-btn px-3 py-1.5 text-xs rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 transition">70 kg (Adult human)</button>
+            </div>
+          </div>
+
+          <div class="bg-stone-950 border border-stone-800 rounded-xl p-6 text-center space-y-2">
+            <p class="text-xs uppercase tracking-widest text-amber-500 font-semibold">Equivalent Energy</p>
+            <p id="energy-output" class="font-serif text-3xl sm:text-4xl font-bold text-white break-all">8.99 × 10¹⁶ J</p>
+            <p id="comparison-output" class="text-xs text-stone-400 pt-2">Enough energy to power ~2.1 million average homes for a full year!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="py-16 md:py-24 px-4 sm:px-6 bg-stone-50">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 space-y-3">
+        <span class="text-amber-700 font-bold text-sm uppercase tracking-widest">Life Journey</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">A Century of Influence</h2>
+      </div>
+
+      <div class="space-y-6 border-l-2 border-amber-500/40 pl-6 sm:pl-8 ml-3">
+        <div class="relative bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-stone-50"></span>
+          <span class="font-serif font-bold text-amber-700 text-xl">1879</span>
+          <h3 class="font-bold text-stone-900 mt-1">Born in Ulm, Germany</h3>
+          <p class="text-sm text-stone-600">On March 14 (Pi Day!), Albert Einstein is born to Hermann and Pauline Einstein.</p>
+        </div>
+
+        <div class="relative bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-stone-50"></span>
+          <span class="font-serif font-bold text-amber-700 text-xl">1905</span>
+          <h3 class="font-bold text-stone-900 mt-1">The Miracle Year</h3>
+          <p class="text-sm text-stone-600">Publishes four revolutionary papers in Bern, Switzerland, including E = mc².</p>
+        </div>
+
+        <div class="relative bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-stone-50"></span>
+          <span class="font-serif font-bold text-amber-700 text-xl">1915</span>
+          <h3 class="font-bold text-stone-900 mt-1">General Relativity</h3>
+          <p class="text-sm text-stone-600">Completes his theory describing gravity as the curvature of spacetime, confirmed during the 1919 solar eclipse.</p>
+        </div>
+
+        <div class="relative bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-stone-50"></span>
+          <span class="font-serif font-bold text-amber-700 text-xl">1921</span>
+          <h3 class="font-bold text-stone-900 mt-1">Nobel Prize in Physics</h3>
+          <p class="text-sm text-stone-600">Awarded the Nobel Prize for discovering the law of the photoelectric effect.</p>
+        </div>
+
+        <div class="relative bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-600 ring-4 ring-stone-50"></span>
+          <span class="font-serif font-bold text-amber-700 text-xl">1955</span>
+          <h3 class="font-bold text-stone-900 mt-1">Legacy Continues</h3>
+          <p class="text-sm text-stone-600">Einstein passes away in Princeton, New Jersey, leaving behind ideas that power GPS, solar panels, and astrophysics today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quiz Section -->
+  <section id="quiz" class="py-16 md:py-24 px-4 sm:px-6 bg-stone-100 border-t border-stone-200">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-10 space-y-3">
+        <span class="text-amber-700 font-bold text-sm uppercase tracking-widest">Test Yourself</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Einstein Quick Quiz</h2>
+        <p class="text-stone-600">Check how well you remember Albert Einstein's life and discoveries!</p>
+      </div>
+
+      <div id="quiz-card" class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-md">
+        <div class="flex justify-between items-center text-xs font-semibold text-stone-500 mb-4">
+          <span id="quiz-progress">Question 1 of 3</span>
+          <span id="quiz-score">Score: 0</span>
+        </div>
+        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-stone-900 mb-6">Loading question...</h3>
+        <div id="quiz-options" class="space-y-3"></div>
+        <p id="quiz-feedback" class="hidden mt-4 text-sm font-medium p-3 rounded-lg"></p>
+        <button id="quiz-next-btn" class="hidden mt-6 w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold transition">Next Question</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-950 text-stone-400 py-10 px-4 sm:px-6 text-center text-sm border-t border-stone-800">
+    <p class="font-serif italic text-stone-200 text-base mb-2">“Learn from yesterday, live for today, hope for tomorrow.”</p>
+    <p>Created as an educational Albert Einstein web project • 2026</p>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // E = mc^2 Calculator Logic
+    const massInput = document.getElementById('mass-input');
+    const energyOutput = document.getElementById('energy-output');
+    const comparisonOutput = document.getElementById('comparison-output');
+    const SPEED_OF_LIGHT = 299792458; // meters per second
+
+    function updateEnergy() {
+      const mass = Math.max(0, parseFloat(massInput.value) || 0);
+      const energy = mass * SPEED_OF_LIGHT * SPEED_OF_LIGHT; // Joules
+
+      if (energy === 0) {
+        energyOutput.textContent = '0 J';
+        comparisonOutput.textContent = 'Enter a positive mass to calculate its energy.';
+        return;
+      }
+
+      const exp = Math.floor(Math.log10(energy));
+      const mantissa = (energy / Math.pow(10, exp)).toFixed(2);
+      energyOutput.textContent = `${mantissa} × 10^${exp} J`;
+
+      // Average US/global home uses roughly 4.3e10 Joules per year
+      const homesPowered = (energy / 4.3e10);
+      if (homesPowered >= 1e6) {
+        comparisonOutput.textContent = `Enough energy to power ~${(homesPowered / 1e6).toFixed(1)} million homes for a full year!`;
+      } else if (homesPowered >= 1) {
+        comparisonOutput.textContent = `Enough energy to power ~${Math.round(homesPowered).toLocaleString()} homes for a full year!`;
+      } else {
+        comparisonOutput.textContent = `A massive burst of energy equivalent to ${(energy / 4184).toFixed(0)} food calories.`;
+      }
+    }
+
+    massInput.addEventListener('input', updateEnergy);
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        massInput.value = btn.getAttribute('data-mass');
+        updateEnergy();
+      });
+    });
+    updateEnergy();
+
+    // Interactive Quiz Logic
+    const quizData = [
+      {
+        question: "For which discovery did Albert Einstein win the 1921 Nobel Prize in Physics?",
+        options: ["Theory of Relativity", "Photoelectric Effect", "Brownian Motion", "Black Holes"],
+        correct: 1
+      },
+      {
+        question: "Which year is known as Einstein's 'Miracle Year' (Annus Mirabilis)?",
+        options: ["1879", "1905", "1915", "1933"],
+        correct: 1
+      },
+      {
+        question: "In the famous equation E = mc², what does 'c' represent?",
+        options: ["Curvature of space", "Celsius temperature", "Speed of light", "Gravity constant"],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    const progressEl = document.getElementById('quiz-progress');
+    const scoreEl = document.getElementById('quiz-score');
+    const questionEl = document.getElementById('quiz-question');
+    const optionsEl = document.getElementById('quiz-options');
+    const feedbackEl = document.getElementById('quiz-feedback');
+    const nextBtn = document.getElementById('quiz-next-btn');
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      progressEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+      scoreEl.textContent = `Score: ${score}`;
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = '';
+      feedbackEl.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3.5 rounded-xl border border-stone-200 hover:border-amber-500 hover:bg-amber-50 font-medium text-stone-800 transition';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => selectAnswer(index, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selected, clickedBtn) {
+      const q = quizData[currentQuestion];
+      const buttons = optionsEl.querySelectorAll('button');
+      buttons.forEach(b => b.disabled = true);
+
+      feedbackEl.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+      if (selected === q.correct) {
+        score++;
+        clickedBtn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+        feedbackEl.classList.add('bg-green-100', 'text-green-800');
+        feedbackEl.textContent = 'Correct! Great job.';
+      } else {
+        clickedBtn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+        buttons[q.correct].classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+        feedbackEl.classList.add('bg-red-100', 'text-red-800');
+        feedbackEl.textContent = `Not quite! The correct answer is "${q.options[q.correct]}".`;
+      }
+
+      scoreEl.textContent = `Score: ${score}`;
+      nextBtn.textContent = currentQuestion < quizData.length - 1 ? 'Next Question' : 'See Final Score';
+      nextBtn.classList.remove('hidden');
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        questionEl.textContent = `Quiz Complete! You scored ${score} out of ${quizData.length}.`;
+        optionsEl.innerHTML = '';
+        feedbackEl.classList.add('hidden');
+        nextBtn.textContent = 'Play Again';
+        nextBtn.onclick = () => {
+          currentQuestion = 0;
+          score = 0;
+          nextBtn.onclick = null;
+          loadQuestion();
+        };
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
